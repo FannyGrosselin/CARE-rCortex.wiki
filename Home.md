@@ -66,9 +66,9 @@ For these previous steps, please see the EEGLAB documentation.
 ## Event detection <a name="eventDetection"></a>
 Now your data are prepared, you can use CARE-rCortex to **detect physiological events** with _Tools > CARE-rCortex analysis > Detection of physiological events_.
  
-**NOTE**:  if you already have your physiological events, you have to skip this part and just extract epochs by doing _Tools > Extract epochs_. _**Warning:**_ you should not remove baseline at the end of the epoch extraction step, as it is provided later by the plugin. Then, you can go to [Time-frequency analysis] (#timeFrequencyAnalysis) section.
+**NOTE**:  if you already have your physiological events, you have to skip this part and just extract epochs by doing _Tools > Extract epochs_. _**Warning:**_ you should not remove baseline at the end of the epoch extraction step, as it is provided later by the plugin. Then, you can go to [Time-frequency analysis](#timeFrequencyAnalysis) section.
 
-
+![EventDetection.png](C:/Users/Fanny/Documents/Thèse/Articles/Article_CARE_rCortex/Tutoriel/Figures/EventDetection.png)
  
 This selection called pop_event_detection.m function in order to allow you to choose one of the two type of physiological events:
 * Cardiac events
