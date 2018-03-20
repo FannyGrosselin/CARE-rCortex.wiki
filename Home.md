@@ -68,50 +68,74 @@ Now your data are prepared, you can use CARE-rCortex to **detect physiological e
  
 **NOTE**:  if you already have your physiological events, you have to skip this part and just extract epochs by doing _Tools > Extract epochs_. _**Warning:**_ you should not remove baseline at the end of the epoch extraction step, as it is provided later by the plugin. Then, you can go to [Time-frequency analysis](#timeFrequencyAnalysis) section.
 
-![EventDetection0](../../tree/master/images/EventDetection0.png)
+![EventDetection0.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/EventDetection0.png)
 
- 
 This selection called pop_event_detection.m function in order to allow you to choose one of the two type of physiological events:
 * Cardiac events
 * Respiratory events.
- 
+
+![EventDetection1](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/EventDetection1.png) 
 
 ### Cardiac events <a name="cardiacEvents"></a>
 If you choose to detect cardiac events, a warning message appears in order to precise to you that CARE-rCortex will detect R-waves. 
- 
+
+![EventDetection2](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/EventDetection2.png)
+
 CARE-rCortex will try to find a channel which name can be one of the following: “CARDIAC”, “Cardiac”, “cardiac”, “COEUR”, “Coeur”, “Coeur”, “ECG”, “Ecg”, “ecg”, “CARDIAQUE”, “Cardiaque”, “cardiaque”. If none of the signals has one of these previous labels, a pop-up appears to let you choose the cardiac signal.
+
+![EventDetection3](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/EventDetection3.png)
  
 After cardiac signal selection, R-waves are detected by the _pan_tompkin.m_ function written by Hooman Sedghamiz. _CARE_eegplot.m_ function is automatically called by the plugin after the cardiac event detection, in order to display the R-wave detection. 
 
- 
+![EventDetection4](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/EventDetection4.png) 
+
 This function is the original _eegplot.m_ function, adapted to CARE-rCortex to allow you to modify cardiac events. If you want to remove a cardiac event, you just click on the corresponding cardiac event materialized by a pink line. When a cardiac event is selected to be removed, the pink line becomes red and a pop-up message ask you if you really want to remove this event. 
  
+![EventDetection5](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/EventDetection5.png)
+
 If you want to add a cardiac event, you can click on wherever you want on the display except on the lines which indicate the detected cardiac events. The location where you click to add a cardiac event is displayed by a vertical green line. A pop-up message appears to confirm that you want to add this cardiac event.
+
+![EventDetection6.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/EventDetection6.png)
  
 After you have checked the cardiac events, you have to press the “ACCEPT” button. Then, a pop-up window appears to ask you how you want to name the detected events. By default, the name is “cardiac_ event”. (The default name for respiratory events will be “resp_event”).
  
+![EventDetection7.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/EventDetection7.png)
+
 After pressing “Ok”, the EEGLAB structure is modified to save the time position of the new events in EEG.event.latency fields with the name saved in EEG.event.type fields. A new pop-up appears asking to extract the epochs now, based on the previous detected events.
  
+![EventDetection8.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/EventDetection8.png)
+
 **By pressing “Yes”, you are going to extract the epoch now:**
 A warning dialog appears to let you know the average distance and the 0.9 quantile between two consecutive detected events. This information allows you to choose the epoch bounds avoiding overlapping of epochs. Also, a minimal time length is required for time-frequency analysis. This time length is specified in this warning dialog box and it depends on the sampling rate of your data.
  
+![EventDetection9.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/EventDetection9.png)
+
 Then, _CARE_pop_epoch.m_ function is called to extract the epochs, time-locked to the previous detected events. This function is similar to the original EEGLAB _pop_epoch.m_ function but is slightly modified in order to propose by default the previous type of events and specified epoch limits. Indeed, instead of having “-1 2” as default epoch limits, we define the default lower bound equal to -0.5. The upper bound is defined as the averaged time length between two consecutive events minus 0.5 if this average is not lower than 1s. Else, the upper bound is set to 0.5.
+
+![EventDetection10.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/EventDetection10.png)
  
 After defining the type of the event, the epoch limits and the name of the new dataset, you can press “Ok” and the standard _Dataset info -- pop_newset()_ figure appears to specify what you want to do with this new dataset.
  
+![EventDetection11.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/EventDetection11.png)
+
 Contrary to the standard epoch extraction of EEGLAB, no baseline removal is proposed to you. Indeed, this is further provided by CARE-rCortex plugin. To avert you about this, a warning dialog box appears.
  
+![EventDetection12.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/EventDetection12.png)
+
 **If you press “No” at the pop-up box asking if you want to extract epochs now:**
 You will be able to extract the epochs later by doing _Tools > Extract epochs_. However, pay attention to do not remove baseline after the epoch extraction as it is provided further by CARE-rCortex.
 
 ### Respiratory events <a name="respiratoryEvents"></a>
 If you choose to detect respiratory events in the _Detection of physiological events – pop_event_detection()_ pop-up, a new pop-up appears to let you choose on which respiratory signal you want to detect the respiratory events. The choices are respiratory pressure signal and respiratory flow signal.
  
+![EventDetection13.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/EventDetection13.png)
 
 If you press “Pressure” button, CARE-rCortex will try to find a channel which name can be one of the following: “Pression”, “pression”, “PRESSION”, “Pressure”, “pressure”, “PRESSURE”. As for cardiac events, if none of the signals has one of these previous labels, a pop-up appears to let you choose the respiratory pressure signal by yourself. By the same way, if you press “Flow” button, CARE-rCortex will try to find a channel which name can be one of the following: “Debit”, “debit”, “D?bit”, “d?bit”, “DEBIT”, “Flow”, “flow”, “FLOW”, “Débit”, “débit”, “dÃ©bit''”, “DÃ©bit”. However, if none of the signals has one of these previous labels, a pop-up appears also to let you choose the respiratory flow signal.
 
 After selecting the respiratory signal, a new pop-up window appears to let you choose the respiratory event you want to detect. There are 4 possibilities: the minimum or the maximum of each respiratory cycle, the start of the inspiration or the start of the expiration.
  
+![EventDetection14.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/EventDetection14.png)
+
 Whatever you choose to detect, _find_resp_marks.m_ function is called to detect the chosen event. Then, as for cardiac events, _CARE_eegplot.m_ function is automatically called by the plugin to display the detected events. At this step, all the steps are the same as for cardiac event detection, that is: add, remove or modify the time location of the detected events and extract epochs related to these events. To see more details, refer to [Cardiac events] (#cardiacEvents) section.
 
 ## Time-frequency analysis <a name="timeFrequencyAnalysis"></a>
@@ -119,17 +143,14 @@ To continue, you need to save the data in EEGLAB format: _File > Save current da
 
 Now, you are ready to analyze your data in time-frequency domain with CARE-rCortex plugin. To do that, you have to select _Tools > CARE-rCortex analysis > Wavelet analysis: evoked or induced activities_.
  
+![ WaveletAnalysis0.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/WaveletAnalysis0.png)
+
 This selection calls _pop_evokedinduced.m_ function which generates a new figure composed of three panels: 
 * Parameters
 * Baseline
 * Plot
 
-
-
-
-
-
- 
+![ WaveletAnalysis1.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/WaveletAnalysis1.png)
 
 We will describe them in the following lines.
 
@@ -145,9 +166,15 @@ The values you entered will be saved in a .txt file named _latest_parameters.txt
 
 If you wish to create some default values for your analysis and your next analysis, you can push “Load other default parameters” button. This calls the _pop_param_Callback.m_ function and a pop-up appears.
 
+![ WaveletAnalysis2.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/WaveletAnalysis2.png)
+
 In this pop-up, you can create new default parameters by choosing the corresponding checkbox. Just type the lower and the higher frequency of the time-frequency analysis and the frequency bin resolution considering the previously described limits. Then, push the “Save” button the make the changes effective. 
 
+![ WaveletAnalysis3.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/WaveletAnalysis3.png)
+
 By pushing the “Save” button, your new default parameters are added in a .txt file entitled _default_parameters.txt_. These new parameters appear in the list with the caption “Load default parameters (Hz)”. 
+
+![ WaveletAnalysis4.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/WaveletAnalysis4.png)
 
 Then, you can choose one of the default parameters visible in the list (here there is only one set), and press “Ok”.
 
@@ -157,6 +184,8 @@ In this part, you will define the baselines to normalize your data, i.e. to comp
 #### Choose an automatic baseline: <a name="chooseAnAutomaticBaseline"></a>
 If you choose an automatic baseline, the epochs will be normalized by a baseline detected automatically that will be dependent on the physiological events of choice. This can be performed following these steps:
  
+![ WaveletAnalysis5.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/WaveletAnalysis5.png)
+
 **STEP 1: Choose a physiological channel**. Like for the event detection, you can choose to define the baselines on respiratory pressure or flow events or cardiac events. “Cardiac” checkbox will be available if one of the channel has one of these following names: “CARDIAC”, “Cardiac”, “cardiac”, “COEUR”, “Coeur”, “Coeur”, “ECG”, “Ecg”, “ecg”, “CARDIAQUE”, “Cardiaque”, “cardiaque”. If this is the case, and you put a tick in this checkbox, a warning dialog box appears to inform you that CARE-rCortex will detect R-waves.
 
 “Pressure” checkbox will be available if one of the channel has one of these following names: “Pression”, “pression”, “PRESSION”, “Pressure”, “pressure”, “PRESSURE”. 
@@ -173,26 +202,42 @@ If you choose an automatic baseline, the epochs will be normalized by a baseline
 
 **STEP 6: Visually check** baselines by pushing the “Check baselines” button. This calls the _CARE_eegplot.m_ function to show the baselines as you defined on the physiological signal of choice.
 
+![ WaveletAnalysis6.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/WaveletAnalysis6.png)
+
 In this window, you can visually check the position of the baseline. If you want to remove a baseline, you just click on the corresponding baseline materialized by a yellow band. When a baseline is selected to be removed, the yellow band becomes orange and a pop-up message ask you if you really want to remove this baseline. 
+
+![ WaveletAnalysis7.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/WaveletAnalysis7.png)
 
 If you want to add a baseline, you can click on wherever you want on the display except on the already present baselines. The location where you click to add a baseline is displayed by a green band. A pop-up message appears to confirm that you want to add this baseline.
  
+![ WaveletAnalysis8.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/WaveletAnalysis8.png)
+
 After visually checking the baselines, you can push the “ACCEPT” button. CARE-rCortex now will check if each baseline is located before the event which defines the 0 of the epoch (rule 1) and if each epoch has one and only one baseline (rule 2). 
 
 First, the rule 1 is checked. If it is not respected, a pop-up appears to specify to you what are the epochs that do not respect the rule and what are the options you have to fix this problem:
  
+![ WaveletAnalysis9.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/WaveletAnalysis9.png)
+
 Then, another pop-up window asks to remove the epochs that do not respect the rule:
+
+![ WaveletAnalysis10.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/WaveletAnalysis10.png)
 
 If you press “Yes”, the corresponding epochs will be deleted from the EEGLAB structure and a pop-up appears to remind you to save again the dataset. 
  
+![ WaveletAnalysis11.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/WaveletAnalysis11.png)
+
 Then, after removing the epochs that do not satisfy the first rule, a pop-up lets you know that the baselines need to be checked again. You need to check and accept again the baseline locations and the second rule is checked by CARE-rCortex. 
 
 **NOTE:** If the first rule is satisfied, the second rule is directly checked by CARE-rCortex without need to check and accept again the baseline locations.
  
+![ WaveletAnalysis12.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/WaveletAnalysis12.png)
+
 If the second rule is not respected, the same type of pop-up windows will appear to let you know the epochs that do not respect the second rule and the possibilities you have to fix the issues. The same pop-up than for the first rule appears to propose you to remove or not the corresponding epochs.
 
 After these two rules are checked, another pop-up window appears to let you know that the baseline locations are checked and you can now continue to parametrize CARE-rCortex to analyze your data.
  
+![ WaveletAnalysis13.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/WaveletAnalysis13.png)
+
 **NOTE**: This pop-up directly appears when both rules are satisfied.
 
 **STEP 7: Choose the type of normalization** you want to apply on your data. There are four possible baseline corrections:
@@ -236,10 +281,15 @@ We provide the possibility to see the median baselines on the average of the sam
 Now that the analysis is properly parametrized, you can push the “Ok” button. 
 If you have chosen several channel(s), _evokedinducedtopoplot.m_ function is called and a head plot appears when channel locations are available, showing the previously selected channels in the CARE-rCortex interface. 
 
+![ Results0.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/Results0.png)
+
 Here you can select the channels to be analyzed. As shown in the figure below, the selected channel(s) (Cz and FCz in this case) are highlighted in green.
+
+![ Results1.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/Results1.png)
 
 Once the channel(s) selection is done, results of the analysis will be displayed in the following figure after pushing the “Display” button.
  
+![ Results2.png](https://github.com/FannyGrosselin/CARE-rCortex/blob/master/images/Results2.png)
 
 The above figure is displayed for each selected channel(s). Here you will see the time-frequency map of the EEG activities of the corresponding channel. This map depends on the parameters entered by the user. As a reminder, the title of the time-frequency expresses these choices: evoked or induced time-frequency map, corrected or not with a baseline, z-score or absolute or relative or dB baseline correction, and the channel. If the EEGLAB structure contains the location of the current channel, a head plot is displayed with the channel location.
 
