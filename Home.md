@@ -68,8 +68,8 @@ Now your data are prepared, you can use CARE-rCortex to **detect physiological e
  
 **NOTE**:  if you already have your physiological events, you have to skip this part and just extract epochs by doing _Tools > Extract epochs_. _**Warning:**_ you should not remove baseline at the end of the epoch extraction step, as it is provided later by the plugin. Then, you can go to [Time-frequency analysis](#timeFrequencyAnalysis) section.
 
-![EventDetection0](../tree/master/images/EventDetection0.png?raw=true)
-[[https://github.com/username/repository/blob/master/img/octocat.png|alt=octocat]]
+![EventDetection0](https://github.com/FannyGrosselin/CARE-rCortex/tree/master/images/EventDetection0.png|alt=octocat)
+
  
 This selection called pop_event_detection.m function in order to allow you to choose one of the two type of physiological events:
 * Cardiac events
