@@ -2,7 +2,7 @@
 1. [What is CARE-rCortex?](#whatIsCARErCortex)
 2. [Requirements](#requirements)
 3. [Download](#download)
-4. [How install CARE-rCortex](#howInstallCARErCortex)
+4. [How to install CARE-rCortex](#howInstallCARErCortex)
 5. [Prepare the data with EEGLAB](#prepareTheDataWithEEGLAB)
 6. [Event detection](#eventDetection)
     1. [Cardiac events](#cardiacEvents)
