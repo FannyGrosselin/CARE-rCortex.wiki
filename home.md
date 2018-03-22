@@ -45,12 +45,12 @@ Warning: some data formats require to download other EEGLAB plugin(s).
 
 **Disclaimer:** CARE-rCortex is a plugin developed for research purposes only with no guarantee of suitability for any particular purpose. This plugin should not under any circumstances be used for clinical purposes.
 
-## How install CARE-rCortex? <a name="howInstallCARErCortex"></a>
+## How to install CARE-rCortex? <a name="howInstallCARErCortex"></a>
 To install CARE-rCortex:
-	1. Unzip the CARE-rCortex zip file in the plugins folder of the EEGLAB folder you have.
-	2. Start Matlab
-	3. Change the Matlab path to the EEGLAB folder you have.
-	4. Type "eeglab" and press enter on the Matlab prompt. CARE-rCortex plugin will be automatically detected by EEGLAB with the other plugin(s) you have already installed.
+1. Unzip the CARE-rCortex zip file in the plugins folder of the EEGLAB folder you have.
+2. Start Matlab
+3. Change the Matlab path to the EEGLAB folder you have.
+4. Type "eeglab" and press enter on the Matlab prompt. CARE-rCortex plugin will be automatically detected by EEGLAB with the other plugin(s) you have already installed.
 
 ## Prepare the data with EEGLAB <a name="prepareTheDataWithEEGLAB"></a>
 In order to use CARE-rCortex, you have to start Matlab and EEGLAB as it is explained in the previous section. 
